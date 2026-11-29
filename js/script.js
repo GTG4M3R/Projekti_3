@@ -1,6 +1,5 @@
 // Elementtien haku
-const asema = document.getElementById("station-select");
-const nappi = document.getElementById("search-btn");
+const asema = $("#station-select");
 const päivitetty = document.getElementById("updated-time");
 const taulukko = document.getElementById("timetable-body");
 
@@ -17,12 +16,12 @@ let viimeksiValittuAsema = null;
 // Haetaan asemien nimet muistiin
 haeAsemat();
 
-// Napin klikkaustoiminto
-nappi.addEventListener("click", haeLähdöt);
+// jQuery Hakupainikkeen klikkauksen kuuntelija
+$("#search-btn").on("click", haeLähdöt);
 
 // Lähtöjen haku napista ja automaattisesti
 function haeLähdöt() {
-  const valittuAsema = asema.value;
+  const valittuAsema = asema.val();
 
   // Uuden haun tunnus
   hakuNumero++;
