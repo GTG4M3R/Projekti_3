@@ -75,6 +75,7 @@ Työn jakautuminen ja yhteistyö.
 
 - Tekijä 2: Emil Salmenkylä
   - Axios haut asemille ja junien lähdöille
+  - Taulukon rivien rakennus jQueryllä
   - Index html ja CSS aloitus rautalankamallin perusteella
   - Määränpäät ja raiteiden haku Digitrafic API:sta
   - Automaattinen sivun päivitys minuutin välein
