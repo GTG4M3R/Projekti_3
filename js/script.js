@@ -190,30 +190,26 @@ function järjestäLähdöt(junat, asemaKoodi) {
 }
 
 // Haetaan asemien metatiedot API:sta nimitietojen muuntamista varten
-function haeAsemat() {
-  const xmlhttp = new XMLHttpRequest();
-  xmlhttp.open("GET", "https://rata.digitraffic.fi/api/v1/metadata/stations", true);
+async function haeAsemat() {
+  const osoite = "https://rata.digitraffic.fi/api/v1/metadata/stations";
 
-  xmlhttp.onload = function () {
-    if (xmlhttp.status === 200) {
-      const asemalista = JSON.parse(xmlhttp.responseText);
+  try {
+    const vastaus = await axios.get(osoite);
+    const asemalista = vastaus.data;
 
-      // Tallennetaan asemien nimipari
-      for (let i = 0; i < asemalista.length; i++) {
-        const asemaObj = asemalista[i];
-        // Poistetaan API:n nimestä " asema", esim. "Helsinki asema" -> "Helsinki"
-        const nimi = asemaObj.stationName.replace(" asema", "");
-        asemat[asemaObj.stationShortCode] = nimi;
-      }
-
-      // Päivitetään määränpäiden nimet
-      if (viimeksiHaetutJunat !== null) {
-        näytäLähdöt(viimeksiHaetutJunat, viimeksiValittuAsema);
-      }
+    // Tallennetaan aseman nimi sen lyhytkoodilla, esimerkiksi Hki = Helsinki
+    for (let i = 0; i < asemalista.length; i++) {
+      const asemaObj = asemalista[i];
+      const nimi = asemaObj.stationName.replace(" asema", "");
+      asemat[asemaObj.stationShortCode] = nimi;
     }
-  };
 
-  xmlhttp.send();
+    if (viimeksiHaetutJunat !== null) {
+      näytäLähdöt(viimeksiHaetutJunat, viimeksiValittuAsema);
+    }
+  } catch (virhe) {
+    console.error(virhe);
+  }
 }
 
 // Haetaan lähdöt heti sivun avautuessa
