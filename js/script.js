@@ -1,7 +1,7 @@
 // Elementtien haku
 const asema = $("#station-select");
 const päivitetty = document.getElementById("updated-time");
-const taulukko = document.getElementById("timetable-body");
+const taulukko = $("#timetable-body");
 
 // Asemien nimet asemakoodeittain, esimerkiksi LH = Lahti
 let asemat = {};
@@ -36,7 +36,7 @@ async function haeLähdöt() {
     "&train_categories=Commuter,Long-distance";
 
   päivitetty.textContent = "Haetaan lähtöjä...";
-  taulukko.innerHTML = "";
+  taulukko.empty();
   viimeksiHaetutJunat = null;
   viimeksiValittuAsema = null;
 
@@ -80,7 +80,7 @@ async function haeLähdöt() {
 
 // Haettujen junien tunnukset + lähtöajat taulukossa
 function näytäLähdöt(junat, asemaKoodi) {
-  taulukko.innerHTML = "";
+  taulukko.empty();
 
   // Järjestetään lähtöajan mukaan
   järjestäLähdöt(junat, asemaKoodi);
@@ -111,23 +111,15 @@ function näytäLähdöt(junat, asemaKoodi) {
       const määränpääKoodi = vikaPysähdys.stationShortCode;
       const määränpääNimi = asemat[määränpääKoodi] || määränpääKoodi;
 
-      // Luodaan taulukkorivi
-      const rivi = taulukko.insertRow(-1);
-
-      // Solu 0: Lähtöaika
-      rivi.insertCell(0).textContent = lähtöaika;
-      
-      // Solu 1: Juna
-      rivi.insertCell(1).textContent = tunnus;
-      
-      // Solu 2: Määränpää (koko nimi)
-      const määränpääSolu = rivi.insertCell(2);
-      määränpääSolu.textContent = määränpääNimi;
-      määränpääSolu.classList.add("destination");
-
-      // Solu 3: Raide
       const raide = lähtö.commercialTrack || "–";
-      rivi.insertCell(3).textContent = raide;
+
+// Tehdään yhdelle lähdölle rivi. Jokainen tieto lisätään omaan soluunsa tekstinä.
+const rivi = $("<tr>");
+rivi.append($("<td>").text(lähtöaika));
+rivi.append($("<td>").text(tunnus));
+rivi.append($('<td class="destination">').text(määränpääNimi));
+rivi.append($("<td>").text(raide));
+taulukko.append(rivi);
     }
   }
 }
