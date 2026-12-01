@@ -20,7 +20,7 @@ haeAsemat();
 $("#search-btn").on("click", haeLähdöt);
 
 // Lähtöjen haku napista ja automaattisesti
-function haeLähdöt() {
+async function haeLähdöt() {
   const valittuAsema = asema.val();
 
   // Uuden haun tunnus
@@ -40,54 +40,42 @@ function haeLähdöt() {
   viimeksiHaetutJunat = null;
   viimeksiValittuAsema = null;
 
-  const xmlhttp = new XMLHttpRequest();
-  xmlhttp.open("GET", osoite, true);
+  try {
+    // Axios lukee JSON-vastauksen
+    const vastaus = await axios.get(osoite);
+    const junat = vastaus.data;
 
-  xmlhttp.onload = function () {
     // Vanhan haun vastauksen ohittaminen
     if (tämänHaunNumero !== hakuNumero) {
       return;
     }
 
-    if (xmlhttp.status === 200) {
-      // Saadun JSON-datan käsittely
-      const junat = JSON.parse(xmlhttp.responseText);
+    console.log("Haetut junat:", junat);
 
-      console.log("Haetut junat:", junat);
+    näytäLähdöt(junat, valittuAsema);
 
-      // Jos asemien nimet saapuvat myöhemmin, taulukko voidaan päivittää
-      viimeksiHaetutJunat = junat;
-      viimeksiValittuAsema = valittuAsema;
+    // Jos asemien nimet saapuvat myöhemmin
+    viimeksiHaetutJunat = junat;
+    viimeksiValittuAsema = valittuAsema;
 
-      // Annetaan funktiolle myös valittu asema
-      näytäLähdöt(junat, valittuAsema);
+        // Kellonajan päivitys
+    const nyt = new Date();
+    const kellonaika = nyt.toLocaleTimeString("fi-FI", {
+      hour: "2-digit",
+      minute: "2-digit",
+      timeZone: "Europe/Helsinki"
+    });
 
-      // Kellonajan päivitys
-      const nyt = new Date();
-      const kellonaika = nyt.toLocaleTimeString("fi-FI", {
-        hour: "2-digit",
-        minute: "2-digit",
-        timeZone: "Europe/Helsinki"
-      });
+    päivitetty.textContent = "Päivitetty " + kellonaika;
 
-      päivitetty.textContent = "Päivitetty " + kellonaika;
-    } else {
-      // Virheviesti jos haku epäonnistuu
-      päivitetty.textContent = "Haku epäonnistui: " + xmlhttp.status;
+  } catch (virhe) {
+    if (tämänHaunNumero === hakuNumero) {
+      päivitetty.textContent =
+        "Lähtöjen haku epäonnistui. Kokeile uudelleen.";
+      console.error(virhe);
     }
-  };
+}
 
-  // Virheviesti jos ei yhteyttä
-  xmlhttp.onerror = function () {
-    // Vanhan haun vastauksen ohittaminen
-    if (tämänHaunNumero !== hakuNumero) {
-      return;
-    }
-
-    päivitetty.textContent = "Haku epäonnistui (verkkovirhe).";
-  };
-
-  xmlhttp.send();
 }
 
 // Haettujen junien tunnukset + lähtöajat taulukossa
