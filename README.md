@@ -74,6 +74,7 @@ Työn jakautuminen ja yhteistyö.
   - Käytetty aika tunteina n.16h
 
 - Tekijä 2: Emil Salmenkylä
+  - Axios haut asemille ja junien lähdöille
   - Index html ja CSS aloitus rautalankamallin perusteella
   - Määränpäät ja raiteiden haku Digitrafic API:sta
   - Automaattinen sivun päivitys minuutin välein
