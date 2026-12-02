@@ -7,12 +7,14 @@
 ### Projektin idea
 
 Junalähdöt sovellus projektin ideana on päivittyvä taulukko, joka hakee Digitraffic API:lla valitun juna-aseman lähtevien junien tiedot.
+Projekti perustui aiempaan projekti 2, mutta tässä on muutettu DOM-skriptausta jQueryksi ja AJAX kutsut Axioksi. 
 
 ### Suunnitellut toiminnot
 
-- Kellon aika, jotta käyttäjä voi verrata tämän hetkistä aikaa junan lähtöaikaan
-- Asema valitsin, voi valita miltä juna-asemalta tiedot haetaan
-- Automaattinen taulukon päivitys minuutin välein
+- jQueryllä korvattaisiin mahdollisemman paljon DOM skriptausta 
+- AJAX kutsut korvataan Axioksella
+- Häivitys lähtöjä haettaessa
+- Parannettaisiin tylsää ulkoasua, jos kerkeää
 
 ### Rautalankamalli / luonnos
 
@@ -20,8 +22,8 @@ Junalähdöt sovellus projektin ideana on päivittyvä taulukko, joka hakee Digi
 
 ## Verkkolinkit
 
-- **Julkaistu sovellus:** [https://gtg4m3r.github.io/Projekti_2/](https://gtg4m3r.github.io/Projekti_2/)
-- **GitHub-repositorio:** [https://github.com/GTG4M3R/Projekti_2](https://github.com/GTG4M3R/Projekti_2)
+- **Julkaistu sovellus:** [-](-)
+- **GitHub-repositorio:** [https://github.com/GTG4M3R/Projekti_2](https://github.com/GTG4M3R/Projekti_3)
 
 ## Tietoja sovelluksesta
 
@@ -37,17 +39,18 @@ HTML muodostaa sivun rakenteen: aseman valinnan, hakupainikkeen ja lähtötauluk
 ### CSS – ulkoasu ja asettelu
 CSS määrittää sivun värit, fontit, välit ja taulukon ulkoasun. Responsiivinen asettelu mukauttaa näkymää puhelimelle ja suuremmalle inforuudulle.
 
-### JavaScript – toiminnallisuus ja DOM-skriptaus
-JavaScript hakee valitun aseman junatiedot Digitrafficin REST API:sta ja järjestää lähdöt aikajärjestykseen. Tiedot lisätään taulukkoon DOM-skriptauksen avulla. JavaScript hoitaa myös automaattipäivityksen minuutin välein, päivitysajan näyttämisen ja hakujen virheilmoitukset.
+### JavaScript – toiminnallisuus ja DOM-skriptaus, joita nyt korvattu jQueryllä
+JavaScript hakee valitun aseman junatiedot Digitrafficin REST API:sta ja järjestää lähdöt aikajärjestykseen. Tiedot lisätään taulukkoon DOM-skriptauksen avulla. JavaScript hoitaa myös automaattipäivityksen minuutin välein, päivitysajan näyttämisen ja hakujen virheilmoitukset. 
+
+DOM skriptausta pyritty korvaamaan jQueryllä. jQuery lukee nyt siis asemavalinnan, kuuntelee painikkeen klikkaukset ja lisää jokaiselle lähdölle rivin taulukkoon. Myös AJAX on korvattu tässä uudessa versiossa Axioksella, joka hakee tiedot Digitraffic API:sta. SweetAlert2 saatu projektiin Lähtötaulu ohje painikkeella, jota painamalla avautuu SweetAlert2 ohje sovelluksen käytöstä.
 
 ## Sovelluksen käyttö
-
-Kirjoita lyhyet käyttöohjeet sovellukselle.
 
 1. Avaa julkaistu sovellus yllä olevasta linkistä.
 2. Valitse alasveto valikosta haluttu juna-asema.
 3. Paina "Näytä lähdöt" -painiketta.
 4. Sivulla tulisi nyt olla valitun juna-aseman tiedot. Sivu päivittyy automaattisesti minuutin välein.
+5. Ohjeita löytyy lähtötaulukon ohje -napista.
 
 ## Sovelluksen käynnistäminen paikallisesti
 
@@ -68,6 +71,9 @@ Kirjoita lyhyet käyttöohjeet sovellukselle.
 Työn jakautuminen ja yhteistyö.
 
 - Tekijä 1: Eetu Pyykkö
+  - jQuery ja Axios lisäys alussa index.html
+  - SweetAlert2 sovellus ohje
+  - jQuery latausviesti, hakutulos, asemavalinta ja hakupainikkeen kuuntelu.
   - Rautalankamallin suunnittelu
   - JavaSript: kello, "Näytä lähdöt" napin toiminnallisuus, juna tunnusten ja lähtöaikojen haku Digitrafic API:sta
   - README.md pitkälti
