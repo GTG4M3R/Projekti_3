@@ -19,9 +19,21 @@ haeAsemat();
 // jQuery Hakupainikkeen klikkauksen kuuntelija
 $("#search-btn").on("click", haeLähdöt);
 
+// Ohjepainikkeen klikkauksen kuuntelija, joka avaa SweetAlert2-ikkunan.
+$("#ohje-btn").on("click", function () {
+  Swal.fire({
+    title: "Lähtötaulun ohje",
+    text: "Valitse asema ja paina Näytä lähdöt. Taulukko päivittyy myös minuutin välein.",
+    icon: "info",
+    confirmButtonText: "Selvä"
+  });
+});
+
 // Lähtöjen haku napista ja automaattisesti
 async function haeLähdöt() {
   const valittuAsema = asema.val();
+    // Uudet lähdöt viiveellä näkyviin (1000ms)
+    taulukko.stop(true, true).hide().fadeIn(1000);
 
   // Uuden haun tunnus
   hakuNumero++;
@@ -199,6 +211,9 @@ async function haeAsemat() {
 
 // Haetaan lähdöt heti sivun avautuessa
 haeLähdöt();
+
+    // Uudet lähdöt viiveellä näkyviin (1000ms)
+    taulukko.stop(true, true).hide().fadeIn(1000);
 
 // Haetaan valitun aseman lähdöt uudelleen minuutin välein
 // Ajastimen ohje: https://developer.mozilla.org/en-US/docs/Web/API/Window/setInterval
