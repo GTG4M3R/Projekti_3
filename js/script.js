@@ -1,6 +1,6 @@
 // Elementtien haku
 const asema = $("#station-select");
-const päivitetty = document.getElementById("updated-time");
+const päivitetty = $("#updated-time");
 const taulukko = $("#timetable-body");
 
 // Asemien nimet asemakoodeittain, esimerkiksi LH = Lahti
@@ -35,7 +35,8 @@ async function haeLähdöt() {
     "&departing_trains=10&include_nonstopping=false" +
     "&train_categories=Commuter,Long-distance";
 
-  päivitetty.textContent = "Haetaan lähtöjä...";
+  päivitetty.text("");
+  $("#hakuviesti").show();
   taulukko.empty();
   viimeksiHaetutJunat = null;
   viimeksiValittuAsema = null;
@@ -66,15 +67,19 @@ async function haeLähdöt() {
       timeZone: "Europe/Helsinki"
     });
 
-    päivitetty.textContent = "Päivitetty " + kellonaika;
+    päivitetty.text("Päivitetty " + kellonaika);
 
   } catch (virhe) {
     if (tämänHaunNumero === hakuNumero) {
-      päivitetty.textContent =
-        "Lähtöjen haku epäonnistui. Kokeile uudelleen.";
+      päivitetty.text("Lähtöjen haku epäonnistui. Kokeile uudelleen.");
       console.error(virhe);
     }
-}
+  } finally {
+    // Viimeisin hakuviesti piilottaa latausilmoituksen
+    if (tämänHaunNumero === hakuNumero) {
+      $("#hakuviesti").hide();
+    }
+  }
 
 }
 
