@@ -13,8 +13,9 @@ Projekti perustui aiempaan projekti 2, mutta tässä on muutettu DOM-skriptausta
 
 - jQueryllä korvattaisiin mahdollisemman paljon DOM skriptausta 
 - AJAX kutsut korvataan Axioksella
+- Käytetään ulkoisija kirjastoja, esim. SweetAlert2 yms.
 - Häivitys lähtöjä haettaessa
-- Parannettaisiin tylsää ulkoasua, jos kerkeää
+- Parannettaisiin ulkoasua, jos kerkeää
 
 ### Rautalankamalli / luonnos
 
@@ -28,8 +29,6 @@ Projekti perustui aiempaan projekti 2, mutta tässä on muutettu DOM-skriptausta
 ## Tietoja sovelluksesta
 
 **[Junalähdöt]** on verkkosovellus, josta käyttäjä voi seurata junien tietoja. Käyttäjä voi valita neljästä asemasta: Helsinki, Pasila, Tikkurila ja Leppävaara, jonka jälkeen hän näkee Junan X lähtö kellonajan, raiteen ja määränpään.
-
-## Teknologiat
 
 ## Teknologiat
 
@@ -68,7 +67,7 @@ DOM skriptausta pyritty korvaamaan jQueryllä. jQuery lukee nyt siis asemavalinn
 
 ## Työn jakautuminen
 
-Työn jakautuminen ja yhteistyö.
+Työn jakautuminen ja yhteistyö. Pohjana projekti 2, nyt lisätty projekti 3 juttuja päälle.
 
 - Tekijä 1: Eetu Pyykkö
   - jQuery ja Axios lisäys alussa index.html
@@ -110,7 +109,8 @@ Yhteistyö sujui ongelmitta. Sovittiin, kuka tekee mitäkin. Olimme kokoajan yht
 - [Digitraffic API](https://www.digitraffic.fi/en/railway-traffic/)
 
 ### Tekoälyn käyttö
-- Projektissa käytettiin ChatGPT, Gemini ja GitHub Copiloti tekoälyjä toteutustapojen pohtimiseen, koodin toiminnan ymmärtämiseen ja virheiden selvittämiseen. Apua pyydettiin erityisesti JavaScriptin API-hakuihin, kellonaikojen käsittelyyn ja automaattipäivitykseen. Tavoitteena oli saada vaikeisiin kohtiin ymmärrettäviä ohjeita, joita pystyttiin soveltamaan projektissa.
+- Projektissa käytettiin ChatGPT, Gemini ja GitHub Copiloti tekoälyjä. Tekoälyjä lähinnä käytetty, miten vaikka tietty asia kannattaisi tehdä, koodin toiminnan ymmärtämiseen, validointiin ja erilaisten virheiden apuna selvitykseen. Apua pyydettiin erityisesti. 
+Apua saatiin tekoälyiltä muun muassa Fade In kohtaan, kun se ei meinannut aluksi toimia odotetulla tavalla. Tekoälyltä saatiin apukeinoja juurikin haastavien virheiden korjaukseen. Tekoäly esitti myös omaa näkemystään, miten projektia voisi mahdollisesti parantaa. Tekoälyn käytössä yleisesti tavoitteena oli saada vaikeisiin kohtiin ymmärrettäviä ohjeita esimerkiski virheiden selvittelyyn ja ehdotuksia, joita lopulta pystyttiin soveltamaan projektissa.
 
   ## Lisenssi
 

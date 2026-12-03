@@ -71,7 +71,7 @@ async function haeLähdöt() {
     viimeksiHaetutJunat = junat;
     viimeksiValittuAsema = valittuAsema;
 
-        // Kellonajan päivitys
+    // Kellonajan päivitys
     const nyt = new Date();
     const kellonaika = nyt.toLocaleTimeString("fi-FI", {
       hour: "2-digit",
