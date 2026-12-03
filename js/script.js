@@ -136,6 +136,17 @@ rivi.append($("<td>").text(lähtöaika));
 rivi.append($("<td>").text(tunnus));
 rivi.append($('<td class="destination">').text(määränpääNimi));
 rivi.append($("<td>").text(raide));
+rivi.on("click", function () {
+  Swal.fire({
+    title: tunnus,
+    html:
+      "<b>Määränpää:</b> " + määränpääNimi +
+      "<br><b>Lähtöaika:</b> " + lähtöaika +
+      "<br><b>Raide:</b> " + raide,
+    icon: "info",
+    confirmButtonText: "Sulje"
+  });
+});
 taulukko.append(rivi);
     }
   }
