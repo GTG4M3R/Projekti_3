@@ -71,12 +71,13 @@ Työn jakautuminen ja yhteistyö. Pohjana projekti 2, nyt lisätty projekti 3 ju
 
 - Tekijä 1: Eetu Pyykkö
   - jQuery ja Axios lisäys alussa index.html
-  - SweetAlert2 sovellus ohje
-  - jQuery latausviesti, hakutulos, asemavalinta ja hakupainikkeen kuuntelu.
+  - SweetAlert2 sovellus ohje painike
+  - jQuery latausviesti, hakutulos, asemavalinta ja hakupainikkeen klikkauksen kuuntelu.
+  - Lisätty tyyliä ja responsiivisuutta.
   - Rautalankamallin suunnittelu
   - JavaSript: kello, "Näytä lähdöt" napin toiminnallisuus, juna tunnusten ja lähtöaikojen haku Digitrafic API:sta
   - README.md pitkälti
-  - Käytetty aika tunteina n.16h
+  - Käytetty aika tunteina n.16h (+10h projekti 3)
 
 - Tekijä 2: Emil Salmenkylä
   - Axios haut asemille ja junien lähdöille
@@ -90,23 +91,35 @@ Yhteistyö sujui ongelmitta. Sovittiin, kuka tekee mitäkin. Olimme kokoajan yht
 
 ## Oma arvio ja oppimisen reflektointi
 
-- **Missä onnistuin?** Sain API-haun toimimaan ja junien lähdöt selkeään taulukkoon.
-- **Mikä oli haastavaa?** API-datan käsittely ja oikeiden lähtötietojen poimiminen.
-- **Mitä parantaisin?** Lisäisin hakukentän ja testaisin sivua useammalla laitteella.
-- **Mitä opin?** HTML:n rakennetta, CSS:n responsiivisuutta, JavaScriptin API-hakuja ja taulukon päivittämistä DOM:n avulla.
-- **Mistä haluaisin oppia lisää?** API-hakujen ajoituksesta ja virheenkäsittelystä.
+- **Missä onnistuin?** Saatiin DOM scriptaus ja Ajax kutsut muunneltua aika pitkälti.
+- **Mikä oli haastavaa?** Ongelmaa tuotti erilaiset virheet, jotka rikkoi sovelluksen toimivuutta.
+- **Mitä parantaisin?** Lisäisin ehkä kuvakkeita esim. käyttäen Boostrapin Icons
+- **Mitä opin?** jQuery ja Ajax aika pitkälti, kaikki edellinen suhteellisen tuttua.
+- **Mistä haluaisin oppia lisää?** API-hakujen ajoituksesta ja virheenkäsittelystä. Jonkinlainen automaatio voisi olla mielenkiintoinen.
 - **Oma arvio projektista: 8/10 pistettä.**
 
 ## Lähteet ja kiitokset
 
 ## Lähteet
 
+### Ulkoiset kirjastot ja rajapinnat
+- [jQuery – API-dokumentaatio](https://api.jquery.com/)
+  - [jQuery: Tapahtumankäsittely – .on()](https://api.jquery.com/on/)
+  - [jQuery: Häivitysefekti – .fadeIn()](https://api.jquery.com/fadeIn/)
+  - [jQuery: Animaation pysäytys – .stop()](https://api.jquery.com/stop/)
+  - [jQuery: Elementtien lisääminen ja tyhjennys – .append()](https://api.jquery.com/append/) & [.empty()](https://api.jquery.com/empty/)
+- [Axios – Dokumentaatio (HTTP-pyynnöt)](https://axios-http.com/docs/intro)
+- [SweetAlert2 – Dokumentaatio ja esimerkit](https://sweetalert2.github.io/)
+- [Digitraffic – Rautatieliikenteen avoin data ja API](https://www.digitraffic.fi/en/railway-traffic/)
+
+### JavaScript (MDN Web Docs)
+- [MDN: Asynkroniset funktiot – async / await](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function)
+- [MDN: Virheenkäsittely – try...catch...finally](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/try...catch)
 - [MDN: Kellonaikojen muotoilu – toLocaleTimeString()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toLocaleTimeString)
 - [MDN: Ajastin – setInterval()](https://developer.mozilla.org/en-US/docs/Web/API/Window/setInterval)
 - [MDN: Tekstin korvaaminen – replace()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/replace)
 - [MDN: Olion ominaisuuksien käsittely](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Property_accessors)
 - [MDN: OR-operaattori ja vara-arvot](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Logical_OR)
-- [Digitraffic API](https://www.digitraffic.fi/en/railway-traffic/)
 
 ### Tekoälyn käyttö
 - Projektissa käytettiin ChatGPT, Gemini ja GitHub Copiloti tekoälyjä. Tekoälyjä lähinnä käytetty, miten vaikka tietty asia kannattaisi tehdä, koodin toiminnan ymmärtämiseen, validointiin ja erilaisten virheiden apuna selvitykseen. Apua pyydettiin erityisesti. 
