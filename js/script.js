@@ -129,6 +129,8 @@ function näytäLähdöt(junat, asemaKoodi) {
       const määränpääNimi = asemat[määränpääKoodi] || määränpääKoodi;
 
       const raide = lähtö.commercialTrack || "–";
+      // Lähdöt viiveellä näkyviin, 600ms ja fadeIn effekti
+      taulukko.stop(true, true).hide().fadeIn(600);
 
 // Tehdään yhdelle lähdölle rivi. Jokainen tieto lisätään omaan soluunsa tekstinä.
 const rivi = $("<tr>");
