@@ -23,7 +23,7 @@ Projekti perustui aiempaan projekti 2, mutta tässä on muutettu DOM-skriptausta
 
 ## Verkkolinkit
 
-- **Julkaistu sovellus:** [-](-)
+- **Julkaistu sovellus:** [https://gtg4m3r.github.io/Projekti_3/](https://gtg4m3r.github.io/Projekti_3/)
 - **GitHub-repositorio:** [https://github.com/GTG4M3R/Projekti_2](https://github.com/GTG4M3R/Projekti_3)
 
 ## Tietoja sovelluksesta
@@ -63,7 +63,7 @@ DOM skriptausta pyritty korvaamaan jQueryllä. jQuery lukee nyt siis asemavalinn
 
 ## Tunnetut virheet / puutteet
 
-**Ei tunnettuja virheitä.**
+**Ongelmat pienemmillä laitteilla, responsiivisuus**
 
 ## Työn jakautuminen
 
